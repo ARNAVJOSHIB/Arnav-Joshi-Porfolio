@@ -2,17 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Plus, Minus } from "lucide-react";
-import { DIRECTION_DATA } from "@/data/direction";
-import { EditorialButton } from "@/components/ui/EditorialButton";
-import { Reveal } from "@/components/ui/Reveal";
+import { Minus, Plus } from "lucide-react";
+import { DIRECTION } from "@/data/portfolio";
+import { EditorialButton } from "@/components/ui";
+import { Reveal } from "@/components/Reveal";
 
-/**
- * Editorial list-based Creative Direction section with 5-square focus meters,
- * hairline dividers, and expandable discipline rows matching the reference layout.
- */
 export function DirectionSection() {
-  const [openId, setOpenId] = useState<string>("product-technology");
+  const [openId, setOpenId] = useState("product-technology");
 
   return (
     <section
@@ -23,28 +19,22 @@ export function DirectionSection() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal>
             <h2 className="whitespace-pre-line font-display text-[clamp(3rem,5.8vw,4.9rem)] uppercase leading-[0.9] tracking-[0.01em] text-[var(--butter-yellow)]">
-              {DIRECTION_DATA.heading}
+              {DIRECTION.heading}
             </h2>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <EditorialButton href="#contact">
-              {DIRECTION_DATA.ctaLabel}
-            </EditorialButton>
+            <EditorialButton href="#contact">{DIRECTION.ctaLabel}</EditorialButton>
           </Reveal>
         </div>
 
-        {/* Right-aligned structured list matching reference geometry */}
         <div className="mt-12 lg:ml-[28%]">
           <div className="border-t border-[var(--butter-yellow)]/20">
-            {DIRECTION_DATA.items.map((item) => {
+            {DIRECTION.items.map((item) => {
               const isOpen = openId === item.id;
 
               return (
-                <div
-                  key={item.id}
-                  className="border-b border-[var(--butter-yellow)]/20 transition-colors"
-                >
+                <div key={item.id} className="border-b border-[var(--butter-yellow)]/20 transition-colors">
                   <button
                     type="button"
                     onClick={() => setOpenId(isOpen ? "" : item.id)}
@@ -61,29 +51,19 @@ export function DirectionSection() {
                     </div>
 
                     <div className="flex shrink-0 items-center gap-4 pt-1.5">
-                      {/* 5-square visual focus meter matching reference */}
-                      <div
-                        className="flex items-center gap-1"
-                        aria-hidden="true"
-                      >
-                        {Array.from({ length: 5 }).map((_, sqIdx) => (
+                      <div className="flex items-center gap-1" aria-hidden="true">
+                        {Array.from({ length: 5 }, (_, sqIdx) => (
                           <span
                             key={sqIdx}
                             className={`h-2 w-2 transition-colors ${
-                              sqIdx < item.level
-                                ? "bg-[var(--butter-yellow)]"
-                                : "bg-[var(--muted-burgundy)]/55"
+                              sqIdx < item.level ? "bg-[var(--butter-yellow)]" : "bg-[var(--muted-burgundy)]/55"
                             }`}
                           />
                         ))}
                       </div>
 
                       <span className="flex h-6 w-6 items-center justify-center border border-[var(--butter-yellow)]/25 text-[var(--butter-yellow)] transition-colors group-hover:border-[var(--butter-yellow)]">
-                        {isOpen ? (
-                          <Minus className="h-3 w-3" />
-                        ) : (
-                          <Plus className="h-3 w-3" />
-                        )}
+                        {isOpen ? <Minus className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
                       </span>
                     </div>
                   </button>
@@ -98,10 +78,7 @@ export function DirectionSection() {
                         {item.featuredImages && (
                           <div className="grid grid-cols-2 gap-3 md:col-span-7">
                             {item.featuredImages.map((img) => (
-                              <div
-                                key={img.src}
-                                className="relative aspect-[4/3] overflow-hidden bg-[var(--butter-yellow)]"
-                              >
+                              <div key={img.src} className="relative aspect-[4/3] overflow-hidden bg-[var(--butter-yellow)]">
                                 <Image
                                   src={img.src}
                                   alt={img.alt}
@@ -116,9 +93,7 @@ export function DirectionSection() {
 
                         <ul
                           className={`space-y-2 ${
-                            item.featuredImages
-                              ? "md:col-span-5"
-                              : "grid grid-cols-1 gap-2 sm:grid-cols-2"
+                            item.featuredImages ? "md:col-span-5" : "grid grid-cols-1 gap-2 sm:grid-cols-2"
                           }`}
                         >
                           {item.threads.map((thread) => (

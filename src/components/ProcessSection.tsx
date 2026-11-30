@@ -1,10 +1,6 @@
-import { PROCESS_DATA } from "@/data/process";
-import { Reveal } from "@/components/ui/Reveal";
+import { PROCESS } from "@/data/portfolio";
+import { Reveal } from "@/components/Reveal";
 
-/**
- * Four-column burgundy process grid featuring oversized hollow outlined numerals
- * and restrained editorial typography matching the reference MY CREATIVE DESIGN PROCESS.
- */
 export function ProcessSection() {
   return (
     <section
@@ -14,15 +10,15 @@ export function ProcessSection() {
       <div className="mx-auto">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="whitespace-pre-line font-display text-[clamp(2.8rem,5.4vw,4.5rem)] uppercase leading-[0.92] tracking-[0.01em] text-[var(--butter-yellow)]">
-            {PROCESS_DATA.heading}
+            {PROCESS.heading}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[11px] leading-relaxed uppercase tracking-[0.1em] text-[var(--cream)]/78">
-            {PROCESS_DATA.subtitle}
+            {PROCESS.subtitle}
           </p>
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_DATA.steps.map((step, idx) => (
+          {PROCESS.steps.map((step, idx) => (
             <Reveal key={step.number} delay={idx * 0.07}>
               <article className="group flex h-full min-h-[280px] flex-col justify-between border border-[var(--butter-yellow)]/10 bg-[var(--burgundy-card)]/85 p-6 transition-colors duration-300 hover:border-[var(--butter-yellow)]/30 hover:bg-[var(--burgundy-card)]">
                 <div className="flex items-start justify-end">

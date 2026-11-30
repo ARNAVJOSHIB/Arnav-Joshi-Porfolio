@@ -1,13 +1,27 @@
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
-import { SITE_CONFIG } from "@/data/site";
+import { IMAGES, SITE } from "@/data/portfolio";
 import { Navigation } from "@/components/Navigation";
-import { EditorialSeal } from "@/components/ui/BrandMonogram";
+import { EditorialSeal } from "@/components/ui";
 
-/**
- * Full-bleed burgundy editorial Hero replicating the reference proportions:
- * left micro-rail, rotating circular seal, sculptural focal silhouette, and dominant right-aligned headline.
- */
+function RailLinks({ className }: { className: string }) {
+  return (
+    <div className={className}>
+      {SITE.heroRailLinks.map((link) => (
+        <a
+          key={link.label}
+          href={link.href}
+          target={link.external ? "_blank" : undefined}
+          rel={link.external ? "noopener noreferrer" : undefined}
+          className="transition-colors hover:text-[var(--cream)]"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function HeroSection() {
   return (
     <section
@@ -18,43 +32,25 @@ export function HeroSection() {
 
       <div className="relative mx-auto px-5 pt-1 pb-8 sm:px-8 md:px-10 md:pb-11 lg:flex lg:min-h-[calc(86vh-76px)] lg:flex-col lg:justify-center lg:px-12 xl:px-14">
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-4">
-          {/* Far-left editorial micro-rail + circular stamp seal (desktop) */}
           <div className="hidden flex-col justify-between self-stretch py-4 lg:col-span-1 lg:flex">
-            <ul
-              aria-label="Quick external links"
-              className="flex flex-col gap-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--butter-yellow)]/80"
-            >
-              {SITE_CONFIG.heroRailLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
-                    className="transition-colors hover:text-[var(--cream)]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
+            <nav aria-label="Quick external links">
+              <RailLinks className="flex flex-col gap-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--butter-yellow)]/80" />
+            </nav>
             <div className="pt-6">
               <EditorialSeal className="h-22 w-22 xl:h-24 xl:w-24" />
             </div>
           </div>
 
-          {/* Center-left authentic editorial portrait (2:3 uncropped vertical composition) */}
           <div className="relative mx-auto w-full max-w-[290px] sm:max-w-[340px] lg:col-span-5 lg:mx-0 lg:max-w-[390px] xl:max-w-[435px]">
             <div className="relative aspect-[2/3] w-full overflow-hidden border border-[var(--butter-yellow)]/10 bg-[var(--burgundy-dark)]">
               <Image
-                src={SITE_CONFIG.images.heroPortrait}
-                alt={SITE_CONFIG.images.heroPortraitAlt}
+                src={IMAGES.hero.src}
+                alt={IMAGES.hero.alt}
                 fill
                 preload={true}
                 sizes="(max-width: 640px) 290px, (max-width: 1024px) 340px, 435px"
                 className="object-cover object-[50%_12%]"
               />
-              {/* Restrained bottom gradient and edge integration into #590D16 without obscuring subject */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
@@ -66,32 +62,19 @@ export function HeroSection() {
               />
             </div>
 
-            {/* Mobile/tablet seal badge tucked compactly beside quick links */}
             <div className="mt-2 flex items-center justify-between lg:hidden">
               <EditorialSeal className="h-14 w-14" />
-              <div className="flex gap-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--butter-yellow)]/80">
-                {SITE_CONFIG.heroRailLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
+              <RailLinks className="flex gap-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--butter-yellow)]/80" />
             </div>
           </div>
 
-          {/* Right editorial bio + monumental stacked display name */}
           <div className="flex flex-col justify-between self-stretch lg:col-span-6 lg:pl-4 lg:pt-8">
             <div className="flex flex-col gap-2 lg:ml-auto lg:max-w-[410px] lg:text-right">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">
-                {SITE_CONFIG.heroEyebrow}
+                {SITE.heroEyebrow}
               </p>
               <p className="text-[11px] leading-relaxed uppercase tracking-[0.06em] text-[var(--cream)]/88 sm:text-[13px]">
-                {SITE_CONFIG.heroBio}
+                {SITE.heroBio}
               </p>
             </div>
 
@@ -104,13 +87,9 @@ export function HeroSection() {
                   >
                     ©
                   </span>
-                  <span className="text-[clamp(3.6rem,13.5vw,10rem)] leading-[0.92]">
-                    ARNAV
-                  </span>
+                  <span className="text-[clamp(3.6rem,13.5vw,10rem)] leading-[0.92]">ARNAV</span>
                 </span>
-                <span className="text-[clamp(3.6rem,13.5vw,10rem)] leading-[0.92]">
-                  JOSHI
-                </span>
+                <span className="text-[clamp(3.6rem,13.5vw,10rem)] leading-[0.92]">JOSHI</span>
               </h1>
 
               <div className="mt-6 flex w-full items-center justify-between border-t border-[var(--butter-yellow)]/15 pt-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--cream)]/65">

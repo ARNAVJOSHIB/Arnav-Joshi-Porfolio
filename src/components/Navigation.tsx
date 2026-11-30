@@ -2,22 +2,28 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { SITE_CONFIG } from "@/data/site";
-import { BrandMonogram } from "@/components/ui/BrandMonogram";
-import { EditorialButton } from "@/components/ui/EditorialButton";
+import { SITE } from "@/data/portfolio";
+import { BrandMonogram, EditorialButton } from "@/components/ui";
 
-/**
- * Top minimal editorial navigation bar with sticky compact scroll reveal
- * and accessible full-screen mobile drawer.
- */
+function Brand({ compact = false }: { compact?: boolean }) {
+  return (
+    <>
+      <BrandMonogram
+        className={compact ? "h-4 w-6" : "h-5 w-7 transition-transform duration-300 group-hover:scale-105"}
+      />
+      <span className={`font-display tracking-[0.04em] ${compact ? "text-lg" : "text-xl sm:text-2xl"}`}>
+        {SITE.name}
+      </span>
+    </>
+  );
+}
+
 export function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 560);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 560);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -25,11 +31,9 @@ export function Navigation() {
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
   return (
@@ -40,17 +44,11 @@ export function Navigation() {
           className="group inline-flex shrink-0 items-center gap-2.5 text-[var(--butter-yellow)]"
           aria-label="Arnav Joshi Home"
         >
-          <BrandMonogram className="h-5 w-7 transition-transform duration-300 group-hover:scale-105" />
-          <span className="font-display text-xl tracking-[0.04em] sm:text-2xl">
-            {SITE_CONFIG.name}
-          </span>
+          <Brand />
         </a>
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-5 lg:flex xl:gap-8"
-        >
-          {SITE_CONFIG.navLinks.map((item) => (
+        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex xl:gap-8">
+          {SITE.navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -76,13 +74,10 @@ export function Navigation() {
         </button>
       </header>
 
-      {/* Compact sticky navigation ribbon on deep scroll */}
       <div
         aria-hidden={!scrolled}
         className={`fixed top-0 right-0 left-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? "pointer-events-auto translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-full opacity-0"
+          scrolled ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0"
         }`}
       >
         <div className="mx-auto max-w-[1440px] px-2 sm:px-5 md:px-7 lg:px-9">
@@ -92,17 +87,11 @@ export function Navigation() {
               className="inline-flex items-center gap-2 text-[var(--butter-yellow)]"
               tabIndex={scrolled ? 0 : -1}
             >
-              <BrandMonogram className="h-4 w-6" />
-              <span className="font-display text-lg tracking-[0.04em]">
-                {SITE_CONFIG.name}
-              </span>
+              <Brand compact />
             </a>
 
-            <nav
-              aria-label="Sticky section navigation"
-              className="hidden items-center gap-6 md:flex"
-            >
-              {SITE_CONFIG.navLinks.map((item) => (
+            <nav aria-label="Sticky section navigation" className="hidden items-center gap-6 md:flex">
+              {SITE.navLinks.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -116,9 +105,7 @@ export function Navigation() {
 
             <div className="flex items-center gap-3">
               <div className="hidden sm:block">
-                <EditorialButton href="#contact">
-                  LET&apos;S CONNECT
-                </EditorialButton>
+                <EditorialButton href="#contact">LET&apos;S CONNECT</EditorialButton>
               </div>
               <button
                 type="button"
@@ -134,7 +121,6 @@ export function Navigation() {
         </div>
       </div>
 
-      {/* Mobile full-viewport editorial drawer */}
       {mobileOpen && (
         <div
           role="dialog"
@@ -144,10 +130,7 @@ export function Navigation() {
         >
           <div className="flex items-center justify-between border-b border-[var(--butter-yellow)]/15 pb-5">
             <div className="inline-flex items-center gap-2.5">
-              <BrandMonogram className="h-5 w-7" />
-              <span className="font-display text-xl tracking-[0.04em]">
-                {SITE_CONFIG.name}
-              </span>
+              <Brand />
             </div>
             <button
               type="button"
@@ -159,11 +142,8 @@ export function Navigation() {
             </button>
           </div>
 
-          <nav
-            aria-label="Mobile links"
-            className="flex flex-col gap-3 py-8"
-          >
-            {SITE_CONFIG.navLinks.map((item, idx) => (
+          <nav aria-label="Mobile links" className="flex flex-col gap-3 py-8">
+            {SITE.navLinks.map((item, idx) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -182,7 +162,7 @@ export function Navigation() {
 
           <div className="flex flex-col gap-4 border-t border-[var(--butter-yellow)]/15 pt-6">
             <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--cream)]/70">
-              {SITE_CONFIG.tagline}
+              {SITE.tagline}
             </p>
             <div onClick={() => setMobileOpen(false)}>
               <EditorialButton href="#contact">LET&apos;S CONNECT</EditorialButton>
